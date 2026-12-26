@@ -35,6 +35,11 @@ for less motion or less data.
 
 The row of pictures next to the logo has five columns, set in `.picks` in `src/styles/global.css`.
 
+## The page about work
+
+`src/pages/work.astro` is https://dx9.eu/work/, the footer of the front page leads to it. The address to write to is at
+the top of that file.
+
 ## The logo
 
 `src/scripts/chrome.js` is the shader. `src/scripts/logo.js` runs it on the page and falls back to a still picture

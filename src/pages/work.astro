@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Still from '../components/Still.astro';
+import Footer from '../components/Footer.astro';
+import web from '../assets/shots/oel-modern.webp';
+import old from '../assets/shots/wacki-walk.png';
+import browser from '../assets/shots/sdretriever.webp';
+
+const CONTACT = 'https://www.linkedin.com/in/mszula/';
+
+// Nothing in here that goes stale: no years, no free dates, no prices.
+const offers = [
+  {
+    name: 'Web applications, front to back',
+    text: 'A new product, or one that already runs and has become hard to change. I can take it from the database to the last button, on my own or with your team.',
+    sample: ['For example', 'Oel Pumpers', 'a game that friends play together online, with no account and nothing to install.'],
+    href: '/#oel-pumpers',
+    shot: { src: web, alt: 'The dark interface of Oel Pumpers: oil fields, companies, a price chart and a ranking of three players' },
+  },
+  {
+    name: 'Old software on new machines',
+    text: 'The company is gone, the source code is lost, and the program still has to work. I take the original apart and write a new one that behaves the same.',
+    sample: ['For example', 'Wacki', 'a game from 1998. The new engine follows the original so closely that even the save files have the same layout.'],
+    href: '/#wacki',
+    shot: { src: old, alt: 'A scene from Wacki: two cartoon teenagers on a street between grey blocks of flats' },
+  },
+  {
+    name: 'Things a browser is not expected to do',
+    text: 'Devices on a USB cable, sound, 3D, whole programs written in C++. If people can use it without installing anything, more of them will.',
+    sample: ['For example', 'SDRetriever', 'still in the works: plug in a radio receiver and a browser tab shows what transmits around you.'],
+    href: '/#sdretriever',
+    shot: { src: browser, alt: 'SDRetriever: a radio spectrum on an amber background and lists of the signals it has named' },
+  },
+];
+---
+
+<Layout title="Work with Mateusz Szuła: dx9.eu" description="Web applications, old software brought to new machines, and things a browser is not expected to do. Built by the person behind the games and tools on dx9.eu.">
+  <header class="top wrap">
+    <a class="bar__logo" href="/" aria-label="dx9.eu, the front page"><Still sizes="102px" eager single /></a>
+  </header>
+  <main class="work wrap">
+    <div class="work__say">
+      <h1>I also build things for other people</h1>
+      <div>
+        <p class="work__who">I’m Mateusz Szuła, a software engineer from Rybnik in Poland. Web products are my day job, mostly the back end. The games and tools on this site are what I do after hours, and they show how I work better than a CV would.</p>
+        <p class="work__do">
+          <a class="go" href={CONTACT} data-count="contact">Write to me on LinkedIn</a>
+          <a class="more" href="https://github.com/mszula" data-count="github">Look at my code</a>
+        </p>
+      </div>
+    </div>
+
+    {
+      offers.map(({ name, text, sample, href, shot }) => (
+        <section class="offer">
+          <div>
+            <h2>{name}</h2>
+            <p class="offer__text">{text}</p>
+            <p class="offer__sample">{sample[0]} <a href={href}>{sample[1]}</a>, {sample[2]}</p>
+          </div>
+          <div class="offer__shot">
+            <Image src={shot.src} widths={[480, 800, Math.min(1200, shot.src.width)]} sizes="(min-width: 1000px) 560px, 92vw" quality={82} alt={shot.alt} loading="lazy" />
+            <Image src={shot.src} width={480} quality={60} alt="" aria-hidden="true" loading="lazy" class="twin" />
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="start">
+      <h2>How it starts</h2>
+      <div>
+        <p>Write to me what you have, what it should do and when you need it. If I am not the right person for it, I will say so.</p>
+        <p class="work__do"><a class="go" href={CONTACT} data-count="contact">Write to me on LinkedIn</a></p>
+      </div>
+    </section>
+  </main>
+  <Footer work={false} />
+</Layout>
+
+<script>
+  import '../scripts/count.js';
+</script>
