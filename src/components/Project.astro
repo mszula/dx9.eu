@@ -26,6 +26,16 @@ const pixels = (i: number) => /c64/.test(p.shots[i].src.src);
           <div class="shot" data-on={i === 0 ? '' : undefined} style={share(s) < 1 ? `width:${(share(s) * 100).toFixed(2)}%` : undefined}>
             <Image src={s.src} widths={[...new Set([Math.min(640, s.src.width), Math.min(1100, s.src.width), Math.min(1720, s.src.width)])]} sizes={sizes} quality={82} alt={s.alt} loading="lazy" class:list={{ pixels: pixels(i) }} />
             <Image src={s.src} width={Math.min(640, s.src.width)} quality={60} alt="" aria-hidden="true" loading="lazy" class="twin" />
+            {s.clip && (
+              <>
+                <video class="clip" data-src={s.clip} width={s.src.width} height={s.src.height} muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true" />
+                <canvas class="twin" width="480" height={Math.round((480 * s.src.height) / s.src.width)} aria-hidden="true" />
+                <button class="hold" type="button" hidden>
+                  <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path class="hold__pause" d="M5 3h3.6v14H5zM11.4 3H15v14h-3.6z" /><path class="hold__play" d="M5.5 2.6v14.8L17 10z" /></svg>
+                  <span>Pause</span><span class="vh"> the {p.name} clip</span>
+                </button>
+              </>
+            )}
           </div>
         ))
       }

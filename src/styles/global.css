@@ -115,6 +115,17 @@ dt { color: var(--soft); }
 .shot > img:first-child { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); position: relative; z-index: 1; }
 .pixels { image-rendering: pixelated; }
 .twin { position: absolute; left: 0; top: calc(100% + 3px); height: 100%; transform: scaleY(-1); opacity: 0.32; pointer-events: none; mask: linear-gradient(to top, #000, transparent 100px); }
+/* a clip lies on its picture and shows once it moves; the canvas is its reflection */
+.clip { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; border-radius: 8px; opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+[data-live] > .clip { opacity: 1; }
+canvas.twin { width: 100%; border-radius: 8px; visibility: hidden; }
+[data-on][data-live] > canvas.twin { visibility: visible; }
+[data-live] > img.twin { visibility: hidden; }
+.hold { position: absolute; right: 0; top: calc(100% + 22px); z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.hold[hidden] { display: none; }
+.hold:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.hold svg { fill: currentColor; }
+.hold:not([data-held]) .hold__play, .hold[data-held] .hold__pause { display: none; }
 .switch { display: flex; flex-wrap: wrap; gap: 4px clamp(16px, 2vw, 26px); min-width: 0; position: relative; z-index: 1; }
 .switch label { cursor: pointer; }
 .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }

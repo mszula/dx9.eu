@@ -18,6 +18,21 @@ npm run render    # redraws the still logos, the link preview and the icons (nee
 3. Add an entry to `src/data/projects.ts` with the same `id`.
 4. Run `npm run render`.
 
+### A clip over the first picture
+
+A shot in `projects.ts` can have a `clip`: a silent MP4 (H.264) from `src/assets/clips` that loops over the picture while
+it is on screen. Its first frame has to be the picture itself, and its end has to run into its start. Around 10 seconds
+and 500 KB are enough. The video must be tagged as sRGB, or browsers show it lighter than the picture:
+
+```bash
+ffmpeg -i in.mp4 -an -vf "scale=1600:-2:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset veryslow -crf 23 \
+  -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=13:matrix_coefficients=1:video_full_range_flag=0 \
+  -movflags +faststart out.mp4
+```
+
+A clip is downloaded only when somebody scrolls to it, and does not start by itself for people who asked their system
+for less motion or less data.
+
 The row of pictures next to the logo has five columns, set in `.picks` in `src/styles/global.css`.
 
 ## The logo
@@ -35,5 +50,5 @@ repository's Pages settings, its DNS records are on Cloudflare.
 
 ## Rights
 
-The screenshots and the pictures made from them show games by other people and belong to their owners. Saira is
+The screenshots, the clips and the pictures made from them show games by other people and belong to their owners. Saira is
 under the SIL Open Font License.

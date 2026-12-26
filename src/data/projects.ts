@@ -3,6 +3,7 @@ import auction from '../assets/shots/gearhead-auction.webp';
 import paint from '../assets/shots/gearhead-paint.webp';
 import carlot from '../assets/shots/gearhead-carlot.webp';
 import junkyard from '../assets/shots/gearhead-junkyard.webp';
+import wackiWalk from '../assets/shots/wacki-walk.png';
 import wackiStreet from '../assets/shots/wacki-street.png';
 import wackiTitle from '../assets/shots/wacki-title.png';
 import oelModern from '../assets/shots/oel-modern.webp';
@@ -11,12 +12,19 @@ import oelTitle from '../assets/shots/oel-c64-title.png';
 import oelPrices from '../assets/shots/oel-c64-prices.png';
 import sorting from '../assets/shots/visual-sorting.webp';
 import sdr from '../assets/shots/sdretriever.webp';
+import auctionClip from '../assets/clips/gearhead-auction.mp4';
+import wackiClip from '../assets/clips/wacki-street.mp4';
+import oelClip from '../assets/clips/oel-gusher.mp4';
+import sortingClip from '../assets/clips/visual-sorting.mp4';
+import sdrClip from '../assets/clips/sdretriever.mp4';
 
 export interface Shot {
   src: ImageMetadata;
   /** Short name on the switch above the picture. */
   label: string;
   alt: string;
+  /** A short silent loop that starts on this very picture and plays over it (src/assets/clips). */
+  clip?: string;
 }
 
 export interface Project {
@@ -56,7 +64,7 @@ export const projects: Project[] = [
     action: { label: 'Play in your browser', href: 'https://gearhead.dx9.eu/play/' },
     site: { label: 'About the rebuild', href: 'https://gearhead.dx9.eu/' },
     shots: [
-      { src: auction, label: 'Auction', alt: 'A yellow pickup on the auction ramp, rows of empty chairs in front of it and the current bid on the side' },
+      { src: auction, clip: auctionClip, label: 'Auction', alt: 'A yellow pickup on the auction ramp, rows of empty chairs in front of it and the current bid on the side' },
       { src: paint, label: 'Paint', alt: 'A car in the workshop with a green roof and a purple bonnet, next to a palette of paints' },
       { src: carlot, label: 'Car lot', alt: 'A grey coupe and a pink pickup parked on the car lot, with their costs below' },
       { src: junkyard, label: 'Junkyard', alt: 'Engine parts lying in a wooden crate in the junkyard' },
@@ -74,9 +82,10 @@ export const projects: Project[] = [
     ],
     action: { label: 'Download for your device', href: 'https://mszula.github.io/wacki/' },
     shots: [
-      { src: wackiStreet, label: 'In the game', alt: 'Two cartoon teenagers, one with a huge afro, on a street between grey blocks of flats' },
+      { src: wackiWalk, clip: wackiClip, label: 'In the game', alt: 'Two cartoon teenagers, one with a huge afro, on a street between grey blocks of flats' },
       { src: wackiTitle, label: 'Title screen', alt: 'The title screen: a green alien in a bow tie and the two heroes on an orange background' },
     ],
+    thumb: wackiStreet,
     focus: '48% 78%',
   },
   {
@@ -90,7 +99,7 @@ export const projects: Project[] = [
     ],
     action: { label: 'Play in your browser', href: 'https://oelgame.com/' },
     shots: [
-      { src: oelModern, label: 'Modern', alt: 'The game’s dark interface: oil fields, companies, an oil price chart and the ranking of three players' },
+      { src: oelModern, clip: oelClip, label: 'Modern', alt: 'The game’s dark interface: oil fields, companies, an oil price chart and the ranking of three players' },
       { src: oelPrices, label: 'C64', alt: 'A chart of future oil prices in purple blocks on a Commodore 64 screen' },
       { src: oelTitle, label: 'Title screen', alt: 'The word OEL in huge purple blocks on a brown Commodore 64 screen' },
     ],
@@ -106,7 +115,7 @@ export const projects: Project[] = [
       ['Good for', 'Learning how sorting works, or just staring'],
     ],
     action: { label: 'Open in your browser', href: 'https://mszula.github.io/visual-sorting/' },
-    shots: [{ src: sorting, label: 'The app', alt: 'A few hundred pale bars of random heights, with a list of algorithms and a green Start button below' }],
+    shots: [{ src: sorting, clip: sortingClip, label: 'The app', alt: 'Over a hundred pale bars of random heights, with a list of algorithms and a green Start button below' }],
     focus: '40% 0%',
   },
   {
@@ -118,7 +127,7 @@ export const projects: Project[] = [
       ['You need', 'A HackRF or an RTL-SDR receiver, and Chrome or Edge'],
       ['Stays private', 'What you receive never leaves your computer'],
     ],
-    shots: [{ src: sdr, label: 'The app', alt: 'A radio spectrum on an amber background with named signals, and below it lists of radio stations, TV channels and networks' }],
+    shots: [{ src: sdr, clip: sdrClip, label: 'The app', alt: 'A radio spectrum on an amber background with named signals, and below it lists of radio stations, TV channels and networks' }],
     focus: '26% 0%',
   },
 ];

@@ -72,9 +72,62 @@ new IntersectionObserver(([e]) => {
   show(onStage ? -1 : current);
 }, { rootMargin: '-40px 0px 0px 0px' }).observe(stage);
 
+// ---- clips: a silent loop over the first picture, only while you can see it ----
+
+// Nothing moves (or gets downloaded) unasked for people who told their system so.
+let held = matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(navigator.connection?.saveData);
+
+const clips = $$('.clip').map((video) => {
+  const shot = video.parentElement;
+  const mirror = $('canvas.twin', shot);
+  const paper = mirror.getContext('2d', { alpha: false });
+  const clip = { video, shot, button: $('.hold', shot), seen: false };
+  let waiting = false;
+  const reflect = () => {
+    waiting = false;
+    paper.drawImage(video, 0, 0, mirror.width, mirror.height);
+    // the first frame is on both sides of the floor before either of them shows
+    shot.toggleAttribute('data-live', true);
+    if (!video.paused) next();
+  };
+  const next = () => {
+    if (waiting) return;
+    waiting = true;
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(reflect);
+    else requestAnimationFrame(reflect);
+  };
+  video.addEventListener('playing', next);
+  return clip;
+});
+
+const run = () => clips.forEach(({ video, shot, button, seen }) => {
+  $('span', button).textContent = held ? 'Play' : 'Pause';
+  button.toggleAttribute('data-held', held);
+  if (held || !seen || !shot.hasAttribute('data-on')) return video.pause();
+  if (!video.src) video.src = video.dataset.src;
+  if (video.paused) video.play().catch((e) => {
+    // Some phones refuse to start a video by themselves, for example to save the battery.
+    if (e.name === 'NotAllowedError' && !held) { held = true; run(); }
+  });
+});
+
+const visible = new IntersectionObserver((entries) => {
+  for (const e of entries) clips.find((c) => c.video === e.target).seen = e.isIntersecting;
+  run();
+}, { threshold: 0.35 });
+for (const { video, button } of clips) {
+  visible.observe(video);
+  button.hidden = false;
+  // One button stops them all: whoever minds one of them minds the next one too.
+  button.addEventListener('click', () => { held = !held; run(); });
+}
+
 // ---- switches under the pictures ----
 
 for (const shots of $$('.shots')) {
   const all = $$('.shot', shots);
-  shots.addEventListener('change', (e) => all.forEach((s, i) => s.toggleAttribute('data-on', i === Number(e.target.value))));
+  shots.addEventListener('change', (e) => {
+    all.forEach((s, i) => s.toggleAttribute('data-on', i === Number(e.target.value)));
+    run();
+  });
 }
