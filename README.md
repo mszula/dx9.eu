@@ -48,6 +48,11 @@ outside Latin and Polish needs a new cut of the font.
 Every push to `main` builds the site and puts it on GitHub Pages at https://dx9.eu. The domain is set in the
 repository's Pages settings, its DNS records are on Cloudflare.
 
+## Statistics
+
+Visits are counted by Umami, without cookies and only at the real address (`src/layouts/Layout.astro`). A link with
+`data-count` also counts its clicks, see the end of `src/scripts/page.js`.
+
 ## Rights
 
 The screenshots, the clips and the pictures made from them show games by other people and belong to their owners. Saira is

@@ -68,8 +68,8 @@ const pixels = (i: number) => /c64/.test(p.shots[i].src.src);
       }
     </dl>
     <p class="project__do">
-      {p.action ? <a class="go" href={p.action.href}>{p.action.label}</a> : <span class="soon">Not out yet</span>}
-      {p.site && <a class="more" href={p.site.href}>{p.site.label}</a>}
+      {p.action ? <a class="go" href={p.action.href} data-count="project-open" data-project={p.id} data-from="section">{p.action.label}</a> : <span class="soon">Not out yet</span>}
+      {p.site && <a class="more" href={p.site.href} data-count="project-site" data-project={p.id} data-from="section">{p.site.label}</a>}
     </p>
   </div>
 </section>

@@ -38,7 +38,7 @@ const pictures = await Promise.all(
             <p class="about__name">{p.name}</p>
             <p class="about__line">{p.line}</p>
             <p class="about__do">
-              {p.action ? <a class="go" href={p.action.href}>{p.action.label}</a> : <span class="soon">Not out yet</span>}
+              {p.action ? <a class="go" href={p.action.href} data-count="project-open" data-project={p.id} data-from="logo">{p.action.label}</a> : <span class="soon">Not out yet</span>}
               <a class="more" href={`#${p.id}`} aria-label={`More about ${p.name}`}>More</a>
             </p>
           </div>
