@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://dx9.eu/sitemap.xml

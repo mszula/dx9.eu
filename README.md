@@ -56,6 +56,8 @@ outside Latin and Polish needs a new cut of the font.
 Every push to `main` builds the site and puts it on GitHub Pages at https://dx9.eu. The domain is set in the
 repository's Pages settings, its DNS records are on Cloudflare.
 
+A new page gets into `sitemap.xml` by itself (`src/pages/sitemap.xml.ts`).
+
 ## Statistics
 
 Visits are counted by Umami, without cookies and only at the real address (`src/layouts/Layout.astro`). A link with
