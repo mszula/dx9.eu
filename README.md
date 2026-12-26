@@ -46,8 +46,7 @@ the top of that file.
 where it cannot run: no WebGL2, no graphics card, a card that is too slow. `src/scripts/page.js` is everything else.
 
 A phone turns the logo by being tilted (`src/scripts/tilt.js`). An iPhone asks for permission first, so there it takes a
-tap. Visitors can also put a picture of their own in the logo: choose, drop or paste it (`src/scripts/own.js`). It is
-prepared in the browser and is never sent anywhere.
+tap.
 
 The font is Saira, trimmed to the characters the page needs (`src/assets/fonts`, licence in `OFL.txt`). A new character
 outside Latin and Polish needs a new cut of the font.
