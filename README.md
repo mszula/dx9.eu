@@ -43,7 +43,8 @@ the top of that file.
 ## The logo
 
 `src/scripts/chrome.js` is the shader. `src/scripts/logo.js` runs it on the page and falls back to a still picture
-where it cannot run: no WebGL2, no graphics card, a card that is too slow. `src/scripts/page.js` is everything else.
+where it cannot run: no WebGL2, no graphics card, a card that is too slow. `src/scripts/page.js` is everything else on
+the front page. The page for a wrong address (`src/pages/404.astro`) has the live logo too, `/work/` only a still.
 
 A phone turns the logo by being tilted (`src/scripts/tilt.js`). An iPhone asks for permission first, so there it takes a
 tap.

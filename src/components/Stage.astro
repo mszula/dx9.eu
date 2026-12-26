@@ -1,0 +1,22 @@
+---
+// The big logo: its still pictures, and the pictures that the live one reflects.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { projects } from '../data/projects';
+import Still from './Still.astro';
+
+interface Props {
+  sizes: string;
+  /** Only the first project, for pages where nothing can be picked. */
+  single?: boolean;
+}
+const { sizes, single = false } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/reflect/*.webp', { eager: true });
+const pictures = await Promise.all(
+  (single ? projects.slice(0, 1) : projects).map(async ({ id }) => (await getImage({ src: files[`../assets/reflect/${id}.webp`].default, width: 1024, quality: 82, format: 'webp' })).src),
+);
+---
+
+<div class="stage" id="stage" data-pictures={JSON.stringify(pictures)}>
+  <Still sizes={sizes} eager single={single} />
+</div>

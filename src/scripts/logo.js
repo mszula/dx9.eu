@@ -13,16 +13,18 @@ const SOFTWARE = /swiftshader|llvmpipe|softpipe|basic render|software/i;
 
 const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
 
+/** `slot` is the small logo in the bar and `hint` the line on how to turn the big one; a page can do without them. */
 export function createLogo({ stage, slot, hint, pictures }) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const hosts = { stage, slot };
+  const places = [stage, slot].filter(Boolean);
   let host = stage;
   let want = 0;
   let live = false;
 
   // ---- stills ----
 
-  const stillsOf = new Map([stage, slot].map((el) => [el, [...el.querySelectorAll('.still')]]));
+  const stillsOf = new Map(places.map((el) => [el, [...el.querySelectorAll('.still')]]));
   const showStill = async (el) => {
     const all = stillsOf.get(el), i = want, img = all[i];
     if (img.dataset.src) {
@@ -43,8 +45,8 @@ export function createLogo({ stage, slot, hint, pictures }) {
   };
   const setLive = (on) => {
     live = on;
-    for (const el of [stage, slot]) el.toggleAttribute('data-live', on && el === host);
-    hint.toggleAttribute('data-on', on);
+    for (const el of places) el.toggleAttribute('data-live', on && el === host);
+    hint?.toggleAttribute('data-on', on);
     if (!on) showStill(host);
   };
 

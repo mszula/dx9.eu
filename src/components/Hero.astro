@@ -1,19 +1,11 @@
 ---
-import { getImage, Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import { projects } from '../data/projects';
-import Still from './Still.astro';
-
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/reflect/*.webp', { eager: true });
-const pictures = await Promise.all(
-  projects.map(async ({ id }) => (await getImage({ src: files[`../assets/reflect/${id}.webp`].default, width: 1024, quality: 82, format: 'webp' })).src),
-);
+import Stage from './Stage.astro';
 ---
 
 <section class="hero" id="top">
-  <div class="stage" id="stage" data-pictures={JSON.stringify(pictures)}>
-    <Still sizes="(min-width: 1452px) 1182px, (min-width: 580px) 82vw, 100vw" eager />
-  </div>
+  <Stage sizes="(min-width: 1452px) 1182px, (min-width: 580px) 82vw, 100vw" />
 
   <div class="hero__foot wrap">
     <div class="hero__say">

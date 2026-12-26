@@ -1,12 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Still from '../components/Still.astro';
+import Stage from '../components/Stage.astro';
 ---
 
 <Layout title="Nothing here: dx9.eu" description="There is no page at this address." hidden>
   <main class="lost">
-    <div class="stage"><Still sizes="(min-width: 1452px) 1182px, 82vw" eager single /></div>
+    <Stage sizes="(min-width: 1452px) 1182px, 82vw" single />
     <h1>There is no page at this address</h1>
     <p><a class="go" href="/">See what is on dx9.eu</a></p>
   </main>
 </Layout>
+
+<script>
+  import { createLogo } from '../scripts/logo.js';
+  import { followTilt } from '../scripts/tilt.js';
+
+  const stage = document.querySelector<HTMLElement>('#stage')!;
+  const logo = createLogo({ stage, pictures: JSON.parse(stage.dataset.pictures!) });
+  // An iPhone would have to be asked first; here the logo is just turned by hand on it.
+  if (matchMedia('(pointer: coarse)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) followTilt(logo.lean, () => {});
+</script>
