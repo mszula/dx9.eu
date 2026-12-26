@@ -40,6 +40,10 @@ The row of pictures next to the logo has five columns, set in `.picks` in `src/s
 `src/scripts/chrome.js` is the shader. `src/scripts/logo.js` runs it on the page and falls back to a still picture
 where it cannot run: no WebGL2, no graphics card, a card that is too slow. `src/scripts/page.js` is everything else.
 
+A phone turns the logo by being tilted (`src/scripts/tilt.js`). An iPhone asks for permission first, so there it takes a
+tap. Visitors can also put a picture of their own in the logo: choose, drop or paste it (`src/scripts/own.js`). It is
+prepared in the browser and is never sent anywhere.
+
 The font is Saira, trimmed to the characters the page needs (`src/assets/fonts`, licence in `OFL.txt`). A new character
 outside Latin and Polish needs a new cut of the font.
 
@@ -51,7 +55,7 @@ repository's Pages settings, its DNS records are on Cloudflare.
 ## Statistics
 
 Visits are counted by Umami, without cookies and only at the real address (`src/layouts/Layout.astro`). A link with
-`data-count` also counts its clicks, see the end of `src/scripts/page.js`.
+`data-count` also counts its clicks (`src/scripts/count.js`).
 
 ## Rights
 

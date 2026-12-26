@@ -1,6 +1,9 @@
 // What the page does besides the live logo: which project is picked, which section is on
 // screen, the bar at the top and the switches under the pictures.
+import { count } from './count.js';
 import { createLogo } from './logo.js';
+import { toPicture } from './own.js';
+import { ask, canAsk, followTilt } from './tilt.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -18,10 +21,13 @@ const logo = createLogo({ stage, slot: $('#slot'), hint: $('#hint'), pictures: J
 
 let picked = 0;
 let hover = 0;
+/** The number of the visitor's own picture while the logo reflects that. */
+let own = -1;
 const pick = (i, focus = false) => {
   clearTimeout(hover);
   hover = 0;
   picked = i;
+  own = -1;
   picks.forEach((b, n) => {
     b.setAttribute('aria-selected', String(n === i));
     b.tabIndex = n === i ? 0 : -1;
@@ -52,7 +58,7 @@ picks.forEach((button, i) => {
 let onStage = true;
 const show = (i) => {
   links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  logo.reflect(i < 0 ? picked : i);
+  logo.reflect(i >= 0 ? i : own >= 0 ? own : picked);
 };
 let current = -1;
 const middle = new IntersectionObserver((entries) => {
@@ -71,6 +77,73 @@ new IntersectionObserver(([e]) => {
   logo.moveTo(onStage ? 'stage' : 'slot');
   show(onStage ? -1 : current);
 }, { rootMargin: '-40px 0px 0px 0px' }).observe(stage);
+
+// ---- a picture of your own in the logo ----
+
+const ownButton = $('#own');
+const ownFile = $('#own-file');
+const ownNote = $('#own-note');
+const promise = ownNote.textContent;
+const putIn = async (file) => {
+  if (!file || !logo.live) return;
+  try {
+    const i = logo.add(await toPicture(file));
+    own = i;
+    ownButton.textContent = 'Put in another picture';
+    ownNote.textContent = promise;
+    if (!onStage) scrollTo({ top: 0 });
+    show(-1);
+    count('own-picture');
+  } catch {
+    ownNote.textContent = 'This browser cannot open that file as a picture.';
+  }
+};
+ownButton.addEventListener('click', () => ownFile.click());
+ownFile.addEventListener('change', () => { putIn(ownFile.files[0]); ownFile.value = ''; });
+addEventListener('paste', (e) => putIn([...e.clipboardData.files].find((f) => f.type.startsWith('image/'))));
+// A file can be dropped anywhere: next to the logo the browser would leave the page and open it.
+const dropping = (e) => logo.live && e.dataTransfer?.types.includes('Files');
+addEventListener('dragover', (e) => {
+  if (!dropping(e)) return;
+  e.preventDefault();
+  stage.toggleAttribute('data-drop', true);
+});
+addEventListener('dragleave', (e) => { if (!e.relatedTarget) stage.toggleAttribute('data-drop', false); });
+addEventListener('drop', (e) => {
+  stage.toggleAttribute('data-drop', false);
+  if (!dropping(e)) return;
+  e.preventDefault();
+  putIn(e.dataTransfer.files[0]);
+});
+
+// ---- turning the logo with the phone ----
+
+if (window.DeviceOrientationEvent && matchMedia('(pointer: coarse)').matches) {
+  const tilt = $('#tilt');
+  const turn = $('#hint-turn');
+  let sensor = false;
+  const follow = () => followTilt(logo.lean, () => {
+    sensor = true;
+    tilt.hidden = true;
+    turn.textContent = 'Drag the logo or tilt your phone to turn it.';
+  });
+  const offer = (stop) => {
+    if (sensor) return;
+    tilt.hidden = false;
+    tilt.addEventListener('click', async () => {
+      tilt.hidden = true;
+      const yes = !canAsk() || (await ask());
+      stop?.();
+      if (yes) follow();
+    }, { once: true });
+  };
+  // Whoever wants less motion decides about this one. An iPhone stays silent until it has been asked.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) offer();
+  else {
+    const stop = follow();
+    if (canAsk()) setTimeout(offer, 1000, stop);
+  }
+}
 
 // ---- clips: a silent loop over the first picture, only while you can see it ----
 
@@ -131,14 +204,3 @@ for (const shots of $$('.shots')) {
     run();
   });
 }
-
-// ---- counting what gets opened ----
-
-// Umami's own data attributes would hold a link back until its server answers, so a slow server would
-// break the links. Here the link opens at once and the count goes out next to it.
-document.addEventListener('click', (e) => {
-  const link = e.target.closest('a[data-count]');
-  if (!link) return;
-  const { count, project, from } = link.dataset;
-  window.umami?.track(count, project ? { project, from } : undefined);
-});

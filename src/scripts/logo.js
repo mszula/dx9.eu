@@ -19,12 +19,14 @@ export function createLogo({ stage, slot, hint, pictures }) {
   let host = stage;
   let want = 0;
   let live = false;
+  /** The visitor's own picture has two places after the projects, so that a new one can sweep over the old one. */
+  const own = [pictures.length, pictures.length + 1];
 
   // ---- stills ----
 
   const stillsOf = new Map([stage, slot].map((el) => [el, [...el.querySelectorAll('.still')]]));
   const showStill = async (el) => {
-    const all = stillsOf.get(el), i = want, img = all[i];
+    const all = stillsOf.get(el), i = want, img = all[i] ?? all[0]; // there is no still of a visitor's picture
     if (img.dataset.src) {
       img.srcset = img.dataset.srcset;
       img.src = img.dataset.src;
@@ -52,7 +54,10 @@ export function createLogo({ stage, slot, hint, pictures }) {
 
   let wake = () => {};
   let repaint = () => {};
+  let keep = () => {};
+  let lean = () => {};
   const api = {
+    get live() { return live; },
     /** Reflect project number `i`. */
     reflect(i) {
       if (i === want) return;
@@ -60,6 +65,18 @@ export function createLogo({ stage, slot, hint, pictures }) {
       if (live) wake();
       else showStill(host);
     },
+    /**
+     * Take in a picture that is not one of the projects'.
+     * @param {ImageBitmap} bitmap
+     * @returns {number} its number for `reflect`
+     */
+    add(bitmap) {
+      const i = own.find((n) => n !== want);
+      keep(i, bitmap);
+      return i;
+    },
+    /** Turn the logo this far from its front, until told otherwise. */
+    lean: (side, up) => lean(side, up),
     /** Move the logo between the first screen and the bar. */
     moveTo(name) {
       if (hosts[name] === host) return;
@@ -91,6 +108,10 @@ export function createLogo({ stage, slot, hint, pictures }) {
       }
       return loading.get(i);
     };
+    keep = (i, bitmap) => {
+      loading.set(i, Promise.resolve(bitmap)); // for a context that gets lost and comes back
+      chrome?.setPicture(i, bitmap);
+    };
     /** Pictures come one at a time; the logo keeps the old one until the new one is here. */
     const need = async (i) => {
       if (!chrome || chrome.has(i)) return;
@@ -99,6 +120,15 @@ export function createLogo({ stage, slot, hint, pictures }) {
         const bitmap = await load(i);
         if (chrome === to && !to.has(i)) { to.setPicture(i, bitmap); wake(); }
       } catch { if (i === want) stop(); }
+    };
+
+    lean = (side, up) => {
+      if (!chrome || v.drag || host !== stage) return;
+      const tx = REST[0] + up, ty = v.turn + REST[1] + side;
+      if (Math.abs(tx - v.tx) + Math.abs(ty - v.ty) < 0.01) return; // a hand is never quite still
+      v.tx = tx;
+      v.ty = ty;
+      wake();
     };
 
     const stop = () => {

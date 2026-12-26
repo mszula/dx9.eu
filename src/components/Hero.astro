@@ -18,7 +18,11 @@ const pictures = await Promise.all(
   <div class="hero__foot wrap">
     <div class="hero__say">
       <h1><span class="vh">dx9.eu: </span>Games, tools and other odd things</h1>
-      <p class="hint" id="hint">Drag the logo to turn it.</p>
+      <div class="hint" id="hint">
+        <p><span id="hint-turn">Drag the logo to turn it.</span> <button type="button" class="text" id="tilt" hidden>Turn it by tilting the phone</button></p>
+        <p><button type="button" class="text" id="own">Put your picture in it</button> <span id="own-note" role="status">Nothing is uploaded.</span></p>
+        <input type="file" accept="image/*" id="own-file" hidden />
+      </div>
     </div>
 
     <div class="picks" role="tablist" aria-label="Projects">

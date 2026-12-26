@@ -160,6 +160,7 @@ export async function createChrome(gl) {
   return {
     has: (i) => Boolean(pictures[i]),
     setPicture(i, bitmap) {
+      if (pictures[i]) gl.deleteTexture(pictures[i]);
       const t = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, t);
