@@ -75,7 +75,7 @@ export const projects: Project[] = [
     id: 'wacki',
     name: 'Wacki',
     line: 'A cult Polish adventure game from 1998, running on today’s machines.',
-    text: 'Two teenagers from a Polish housing estate help an alien look for the pieces of his machine. The engine was rebuilt from the original program, so exactly that you can move a saved game between the two.',
+    text: 'Two teenagers from a Polish housing estate help an alien look for the pieces of his machine. The engine was rebuilt from the original program, so closely that even the save files have the same layout.',
     facts: [
       ['You need', 'The original CD, and some Polish'],
       ['Runs on', 'Windows, macOS, Linux, Android, handhelds and the PlayStation 2'],
