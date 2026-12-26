@@ -1,0 +1,32 @@
+---
+// The still pictures of the logo, one per project. They are what the page shows until the
+// live logo has drawn a frame, and all it shows where the live one cannot run. Only the
+// first is in the HTML for real; the script loads another when it is needed.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { projects } from '../data/projects';
+
+interface Props {
+  sizes: string;
+  eager?: boolean;
+  /** Only the first picture, for pages where nothing can be picked. */
+  single?: boolean;
+}
+const { sizes, eager = false, single = false } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/still/*.webp', { eager: true });
+const stills = await Promise.all(
+  (single ? projects.slice(0, 1) : projects).map(({ id }) =>
+    getImage({ src: files[`../assets/still/${id}.webp`].default, widths: [240, 720, 1080, 1440], quality: 72, format: 'webp' }),
+  ),
+);
+---
+
+{
+  stills.map((s, i) =>
+    i === 0 ? (
+      <img class="still" data-on src={s.src} srcset={s.srcSet.attribute} sizes={sizes} width="1440" height="760" alt="" draggable="false" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+    ) : (
+      <img class="still" data-src={s.src} data-srcset={s.srcSet.attribute} sizes={sizes} width="1440" height="760" alt="" draggable="false" />
+    ),
+  )
+}

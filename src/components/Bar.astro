@@ -1,0 +1,13 @@
+---
+import { projects } from '../data/projects';
+import Still from './Still.astro';
+---
+
+<header class="bar" id="bar">
+  <div class="bar__in wrap">
+    <a class="bar__logo" id="slot" href="#top" aria-label="dx9.eu, back to the top"><Still sizes="98px" /></a>
+    <nav aria-label="Projects">
+      {projects.map((p) => <a href={`#${p.id}`} data-for={p.id}>{p.name}</a>)}
+    </nav>
+  </div>
+</header>

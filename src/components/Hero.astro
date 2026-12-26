@@ -1,0 +1,49 @@
+---
+import { getImage, Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { projects } from '../data/projects';
+import Still from './Still.astro';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/reflect/*.webp', { eager: true });
+const pictures = await Promise.all(
+  projects.map(async ({ id }) => (await getImage({ src: files[`../assets/reflect/${id}.webp`].default, width: 1024, quality: 82, format: 'webp' })).src),
+);
+---
+
+<section class="hero" id="top">
+  <div class="stage" id="stage" data-pictures={JSON.stringify(pictures)}>
+    <Still sizes="(min-width: 1452px) 1182px, (min-width: 580px) 82vw, 100vw" eager />
+  </div>
+
+  <div class="hero__foot wrap">
+    <div class="hero__say">
+      <h1><span class="vh">dx9.eu: </span>Games, tools and other odd things</h1>
+      <p class="hint" id="hint">Drag the logo to turn it.</p>
+    </div>
+
+    <div class="picks" role="tablist" aria-label="Projects">
+      {
+        projects.map((p, i) => (
+          <button type="button" class="pick" role="tab" id={`pick-${p.id}`} aria-controls={`about-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} aria-label={p.name}>
+            <Image src={p.thumb ?? p.shots[0].src} width={240} height={240} fit="cover" quality={78} alt="" loading="eager" style={`object-position:${p.focus ?? '50% 50%'}`} />
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="abouts">
+      {
+        projects.map((p, i) => (
+          <div class="about" role="tabpanel" id={`about-${p.id}`} aria-labelledby={`pick-${p.id}`} data-on={i === 0 ? '' : undefined}>
+            <p class="about__name">{p.name}</p>
+            <p class="about__line">{p.line}</p>
+            <p class="about__do">
+              {p.action ? <a class="go" href={p.action.href}>{p.action.label}</a> : <span class="soon">Not out yet</span>}
+              <a class="more" href={`#${p.id}`} aria-label={`More about ${p.name}`}>More</a>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

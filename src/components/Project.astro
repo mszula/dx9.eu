@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import type { Project, Shot } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+const ratio = p.shots[0].src.width / p.shots[0].src.height;
+const sizes = ratio > 1.55 ? '(min-width: 1440px) 860px, (min-width: 1000px) 62vw, 94vw' : '(min-width: 1440px) 748px, (min-width: 1000px) 54vw, 94vw';
+/** Pictures of one project are equally tall, so a narrower one takes less of the width. */
+const share = (s: Shot) => s.src.width / s.src.height / ratio;
+const pixels = (i: number) => /c64/.test(p.shots[i].src.src);
+---
+
+<section class="project wrap" id={p.id} data-project={p.id} data-shape={ratio > 1.55 ? 'wide' : 'square'} aria-labelledby={`${p.id}-name`}>
+  <div class="project__head">
+    <h2 id={`${p.id}-name`}>{p.name}</h2>
+    <p class="lead">{p.line}</p>
+  </div>
+
+  <div class="shots" style={`--ratio:${p.shots[0].src.width}/${p.shots[0].src.height}`}>
+    <div class="floor">
+      {
+        p.shots.map((s, i) => (
+          <div class="shot" data-on={i === 0 ? '' : undefined} style={share(s) < 1 ? `width:${(share(s) * 100).toFixed(2)}%` : undefined}>
+            <Image src={s.src} widths={[...new Set([Math.min(640, s.src.width), Math.min(1100, s.src.width), Math.min(1720, s.src.width)])]} sizes={sizes} quality={82} alt={s.alt} loading="lazy" class:list={{ pixels: pixels(i) }} />
+            <Image src={s.src} width={Math.min(640, s.src.width)} quality={60} alt="" aria-hidden="true" loading="lazy" class="twin" />
+          </div>
+        ))
+      }
+    </div>
+    {
+      p.shots.length > 1 && (
+        <fieldset class="switch">
+          <legend class="vh">Picture of {p.name}</legend>
+          {p.shots.map((s, i) => (
+            <label>
+              <input type="radio" name={`${p.id}-shot`} value={i} checked={i === 0} />
+              <span>{s.label}</span>
+            </label>
+          ))}
+        </fieldset>
+      )
+    }
+  </div>
+
+  <div class="project__body">
+    <p>{p.text}</p>
+    <dl>
+      {
+        p.facts.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="project__do">
+      {p.action ? <a class="go" href={p.action.href}>{p.action.label}</a> : <span class="soon">Not out yet</span>}
+      {p.site && <a class="more" href={p.site.href}>{p.site.label}</a>}
+    </p>
+  </div>
+</section>

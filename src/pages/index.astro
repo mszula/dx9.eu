@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Bar from '../components/Bar.astro';
+import Hero from '../components/Hero.astro';
+import Project from '../components/Project.astro';
+import Footer from '../components/Footer.astro';
+import { projects } from '../data/projects';
+
+const names = projects.map((p) => p.name);
+---
+
+<Layout title="dx9.eu: games, tools and other odd things" description={`${names.slice(0, -1).join(', ')} and ${names.at(-1)}: games, tools and other odd things.`}>
+  <Bar />
+  <main>
+    <Hero />
+    {projects.map((p) => <Project project={p} />)}
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import '../scripts/page.js';
+</script>
