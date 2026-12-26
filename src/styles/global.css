@@ -136,7 +136,8 @@ dt { color: var(--soft); }
 
 .foot { display: grid; gap: 20px clamp(48px, 5.5vw, 88px); padding-block: clamp(40px, 6vw, 88px) 48px; }
 .foot__by { font-size: clamp(24px, 2.3vw, 33px); font-weight: 500; line-height: 1.2; }
-.foot__small { max-width: 74ch; font-size: 15px; color: var(--soft); text-wrap: pretty; }
+.foot__small { display: grid; gap: 14px; max-width: 74ch; font-size: 15px; color: var(--soft); text-wrap: pretty; }
+.foot__talk { font-size: 17px; color: var(--ink); }
 @media (min-width: 1000px) { .foot { grid-template-columns: 390px minmax(0, 1fr); align-items: baseline; } }
 
 .lost { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: var(--side); text-align: center; }
