@@ -127,6 +127,7 @@ export const projects: Project[] = [
       ['You need', 'A HackRF or an RTL-SDR receiver, and Chrome or Edge'],
       ['Stays private', 'What you receive never leaves your computer'],
     ],
+    action: { label: 'Open in your browser', href: 'https://sdretriever.dx9.eu/' },
     shots: [{ src: sdr, clip: sdrClip, label: 'The app', alt: 'A radio spectrum on an amber background with named signals, and below it lists of radio stations, TV channels and networks' }],
     focus: '26% 0%',
   },
